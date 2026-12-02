@@ -120,6 +120,12 @@
   }
 
   function flush() {
+    // A round that has not closed yet (still running, or an interrupted run)
+    // gets the count from the frames logged so far, so O24 always matches
+    // the frames saved with it.
+    if (window.A7Frames && A7.current && A7.current.completed !== 1) {
+      A7.current.late_frame_intervals = window.A7Frames.lateCount(A7.current.trial_index);
+    }
     const rows = Array.from(A7.rounds.values()).map(roundRow);
     const jobs = [post('rounds.csv', 'write', toCsv(ROUNDS_HEADER, rows))];
     if (window.A7Frames) {
