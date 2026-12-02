@@ -171,7 +171,8 @@
       r.emotion_post = data.response;
       r.completed = 1;
       if (window.A7Frames) {
-        window.A7Frames.endRoundAfterNextFrame(r.trial_index, count => { r.late_frame_intervals = count; flush(); });
+        window.A7Frames.endRoundAfterNextFrame(r.trial_index, count => { r.late_frame_intervals = count; flush(); },
+          r.trial_offset_ms);
         return;
       }
     }
