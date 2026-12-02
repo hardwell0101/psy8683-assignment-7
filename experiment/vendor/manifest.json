@@ -1,0 +1,44 @@
+[
+  {
+    "file": "jspsych.js",
+    "source": "https://unpkg.com/jspsych@8.0.0/dist/index.browser.js",
+    "bytes": 108244,
+    "sha256": "6ed32fe2212869e32a9819b399143a77bc39f71b38fe0de4b3f30e04791ab7ba"
+  },
+  {
+    "file": "jspsych.css",
+    "source": "https://unpkg.com/jspsych@8.0.0/css/jspsych.css",
+    "bytes": 475222,
+    "sha256": "80708cec0e2573cb00ca5db6760812183e75fb04f4718ce507e9295a58d2b13a"
+  },
+  {
+    "file": "plugin-html-keyboard-response.js",
+    "source": "https://unpkg.com/@jspsych/plugin-html-keyboard-response@2.0.0/dist/index.browser.js",
+    "bytes": 5549,
+    "sha256": "8b9af330dcfbcfb5f4b99eaf18b458027fa75348d3e971142ca61cdd5a4f66d4"
+  },
+  {
+    "file": "plugin-preload.js",
+    "source": "https://unpkg.com/@jspsych/plugin-preload@2.0.0/dist/index.browser.js",
+    "bytes": 11607,
+    "sha256": "b0e78016d826723329745dde37117a882cc2e0e5d158363e3b7ebd06a0b9fc6f"
+  },
+  {
+    "file": "plugin-html-slider-response.js",
+    "source": "https://unpkg.com/@jspsych/plugin-html-slider-response@2.0.0/dist/index.browser.js",
+    "bytes": 8650,
+    "sha256": "15e4b79560fab4ee215779fbe0a1d050d5731ca8e8642443b76f9164e68ead0d"
+  },
+  {
+    "file": "plugin-fullscreen.js",
+    "source": "https://unpkg.com/@jspsych/plugin-fullscreen@2.0.0/dist/index.browser.js",
+    "bytes": 6120,
+    "sha256": "cd2bf1e991dd1caedead8a66871eaeb1b72788bc0ff2aa0927ec9c7416ea4089"
+  },
+  {
+    "file": "plugin-survey-multi-choice.js",
+    "source": "https://unpkg.com/@jspsych/plugin-survey-multi-choice@2.0.0/dist/index.browser.js",
+    "bytes": 9887,
+    "sha256": "95bef1db687da1a035c23131305f2960755653876631ec2b046c480f143c2bd9"
+  }
+]

@@ -1,0 +1,654 @@
+/* Keep the task and its example image in the same light appearance. */
+html { color-scheme: only light; }
+
+/* General body styles */
+body {
+  background-color: #fff;
+  color: #000;
+  padding: 0;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+/* FYP review correction: keep the fixed Space hint clear of slider guidance
+   in a short desktop window. No control, stimulus or response scale changes. */
+@media (max-height: 750px) {
+  .spacebar-instruction { bottom: 6px !important; }
+}
+
+/* Instruction text container */
+.instruction-text {
+  font-size: 18px;
+  line-height: 1.8;
+  text-align: left;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.instruction-text h1,
+.instruction-text h2 {
+  color: #2c3e50;
+  margin-top: 20px;
+}
+
+.instruction-text h2,
+.instruction-text h3 {
+  text-align: center;
+}
+
+.instruction-text ul,
+.instruction-text ol {
+  margin: 12px 0 12px 24px;
+}
+
+/* Text size utilities */
+.large-text {
+  font-size: 22px;
+  margin: 30px 20px;
+}
+
+.center {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.muted {
+  font-size: 14px;
+  color: #666;
+  margin-top: 15px;
+}
+
+/* Outcome display box */
+.outcome-box {
+  padding: 30px;
+  border: 3px solid #333;
+  border-radius: 10px;
+  margin: 20px auto;
+  max-width: 520px;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  min-height: 120px;
+}
+
+.help-outcome {
+  background-color: #d4edda;
+  border-color: #28a745;
+}
+
+.no-help-outcome {
+  background-color: #f8d7da;
+  border-color: #dc3545;
+}
+
+/* Typing task styles */
+.typing-task {
+  font-size: 18px;
+  margin: 20px;
+  padding: 20px;
+  background-color: #e8e8e8;
+  border: 2px solid #999;
+  border-radius: 8px;
+}
+
+/* Benefactor image */
+.benefactor-image {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  margin: 20px auto 30px auto;
+  display: block;
+  border: 3px solid #333;
+  object-fit: cover;
+  background-color: #fff;
+  overflow: hidden;
+}
+
+/* Outcome image */
+.outcome-image {
+  width: 200px;
+  height: auto;
+  margin: 30px auto 20px auto;
+  display: block;
+}
+
+/* Input wrapper for typing task */
+.input-wrap {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+input[type="text"].ones-box {
+  font-size: 24px;
+  padding: 15px;
+  width: 80px;
+  text-align: center;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+}
+
+/* Progress bar */
+.progress-bar-container {
+  width: 400px;
+  height: 30px;
+  background-color: #e0e0e0;
+  border: 2px solid #999;
+  border-radius: 8px;
+  margin: 20px auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background-color: #4caf50;
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  text-align: center;
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* CONSISTENT SLIDER STYLES */
+/* Fixed width for all sliders */
+.jspsych-slider {
+  width: 800px !important;
+  height: 24px !important;
+  background: linear-gradient(to bottom, #e8e8e8, #d0d0d0);
+  border-radius: 12px;
+  cursor: pointer;
+  border: 2px solid #999;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.jspsych-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(to bottom, #5a5a5a, #3a3a3a);
+  border: 3px solid #000;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  margin-top: -8px;
+}
+
+.jspsych-slider::-moz-range-thumb {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(to bottom, #5a5a5a, #3a3a3a);
+  border: 3px solid #000;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.jspsych-slider::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 24px;
+  cursor: pointer;
+  border-radius: 12px;
+}
+
+.jspsych-slider::-moz-range-track {
+  width: 100%;
+  height: 24px;
+  cursor: pointer;
+  border-radius: 12px;
+}
+
+.slider-instruction {
+  font-size: 16px;
+  color: #666;
+  margin-top: 35px;
+  text-align: center;
+}
+
+/* Outcome reminder box */
+.outcome-reminder {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  font-size: 22px;
+  font-weight: bold;
+  padding: 15px 20px;
+  background-color: #f5f5f5;
+  border: 3px solid #999;
+  border-radius: 8px;
+  max-width: 520px;
+  min-height: 100px;
+  box-sizing: border-box;
+}
+
+.outcome-reminder img {
+  width: 80px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.outcome-reminder.help-border {
+  border-color: #28a745;
+  color: #28a745;
+}
+
+.outcome-reminder.no-help-border {
+  border-color: #dc3545;
+  color: #dc3545;
+}
+
+/* Break screen */
+.break-screen {
+  background-color: #f0f0f0;
+  padding: 40px;
+  border-radius: 10px;
+  margin: 30px auto;
+  max-width: 600px;
+  line-height: 1.8;
+}
+
+/* Welcome container */
+.welcome-container {
+  text-align: center;
+  max-width: 700px;
+  margin: 80px auto;
+  padding: 40px;
+}
+
+.welcome-container h1 {
+  font-size: 56px;
+  color: #c62828;
+  font-weight: bold;
+  margin-bottom: 40px;
+}
+
+.welcome-container p {
+  font-size: 18px;
+  color: #333;
+  line-height: 1.8;
+  margin-bottom: 50px;
+}
+
+/* Fixation and messages */
+.fixation {
+  font-size: 48px;
+  text-align: center;
+  margin: 100px auto;
+}
+
+.next-trial-message {
+  font-size: 26px;
+  font-weight: 600;
+  text-align: center;
+  margin: 100px auto;
+  color: #222;
+}
+
+.slider-question-title {
+  font-size: 24px;
+  font-weight: normal;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+/* Footer spacebar instruction */
+.spacebar-instruction {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  font-size: 15px;
+  font-weight: 600;
+  color: #444;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+  z-index: 999;
+  text-align: center;
+}
+
+/* jsPsych content adjustments */
+.jspsych-content {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#jspsych-content {
+  max-height: none !important;
+}
+
+/* Hide button controls from instruction screens */
+.jspsych-instructions-nav {
+  display: none !important;
+}
+
+/* Completely hide the Continue button on ALL slider screens (use spacebar only) */
+.jspsych-html-slider-response .jspsych-btn,
+.jspsych-html-slider-response button.jspsych-btn,
+.jspsych-html-slider-response button,
+.jspsych-html-slider-response .jspsych-html-slider-response-response button,
+.jspsych-html-slider-response-container button,
+.jspsych-html-slider-response-container .jspsych-btn,
+div.jspsych-html-slider-response-container button.jspsych-btn {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  position: absolute !important;
+  width: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+  left: -9999px !important;
+  top: -9999px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Alternative approach - hide any button that follows the slider container */
+.jspsych-html-slider-response .jspsych-html-slider-response-container ~ button,
+.jspsych-html-slider-response .jspsych-html-slider-response-prompt ~ button {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  position: absolute !important;
+  width: 0 !important;
+  height: 0 !important;
+  left: -9999px !important;
+  top: -9999px !important;
+}
+
+/* Center the app evenly and leave room for footer */
+.jspsych-content-wrapper {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 100svh !important;
+  padding: 48px 0 72px 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* UNIFIED SLIDER LAYOUT FOR ALL TYPES */
+.jspsych-html-slider-response {
+  --slider-y-position: 50%;
+}
+
+.jspsych-html-slider-response .jspsych-content-wrapper {
+  padding: 0 !important;
+  min-height: 100vh !important;
+  position: relative !important;
+}
+
+/* Main layout container */
+.jspsych-html-slider-response .jspsych-content {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100vh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Standardize stimulus/header area */
+.jspsych-html-slider-response .jspsych-html-slider-response-stimulus {
+  width: 100% !important;
+  max-width: 900px !important;
+  text-align: center !important;
+  margin-bottom: 40px !important;
+}
+
+/* Fixed header height for consistent slider position */
+.jspsych-html-slider-response .jspsych-html-slider-response-stimulus .large-text {
+  min-height: 280px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 auto !important;
+}
+
+/* Slider container positioning */
+.jspsych-html-slider-response .jspsych-html-slider-response-container {
+  width: 800px !important;
+  text-align: center !important;
+  margin: 0 auto !important;
+}
+
+/* Labels positioning */
+.jspsych-html-slider-response .jspsych-html-slider-response-labels {
+  width: 800px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  margin: 10px auto 0 auto !important;
+}
+
+/* Prompt positioning */
+.jspsych-html-slider-response .jspsych-html-slider-response-prompt {
+  margin: 45px 0 0 0 !important;
+  text-align: center !important;
+}
+
+/* Ensure all sliders start at same vertical position */
+.slider-container-wrapper {
+  position: fixed !important;
+  top: calc(var(--slider-y-position) - 40px) !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: 800px !important;
+  z-index: 10 !important;
+}
+
+/* Fixed size for outcome reminder to prevent layout shift */
+.outcome-reminder-wrapper {
+  height: 100px !important;
+  width: 520px !important;
+  margin: 0 auto 20px auto !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Header placeholder for consistent spacing */
+.header-placeholder {
+  height: 280px !important;
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 20px !important;
+}
+
+/* Adjust prompt spacing */
+.jspsych-html-slider-response .slider-instruction {
+  margin: 50px auto 0 auto !important;
+}
+
+/* Match label spacing */
+.jspsych-html-slider-response-labels {
+  display: flex !important;
+  justify-content: space-between !important;
+}
+
+/* Benefactor introduction screen styles */
+.benefactor-intro-container {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px;
+  min-height: 60vh;
+}
+
+.benefactor-intro-container h2 {
+  font-size: 28px;
+  margin-bottom: 30px;
+  width: 100%;
+  text-align: center;
+}
+
+.benefactor-intro-container .benefactor-image {
+  margin: 20px auto 30px auto;
+}
+
+.benefactor-intro-container p {
+  font-size: 22px;
+  line-height: 1.6;
+  margin: 15px 0;
+  text-align: center;
+  width: 100%;
+}
+
+/* Expectation trial spacing */
+.expectation-container {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 20px !important;
+}
+
+.expectation-container h2 {
+  margin: 0 0 5px 0 !important;
+  font-size: 24px !important;
+}
+
+.expectation-container .benefactor-image {
+  margin: 10px auto !important;
+  width: 120px !important;
+  height: 120px !important;
+}
+
+.expectation-container .slider-question-title {
+  margin: 10px 0 20px 0 !important;
+}
+
+/* Slider example images styling */
+.slider-examples-container {
+  text-align: center;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.slider-examples-wrapper {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.slider-example-item {
+  text-align: center;
+}
+
+.slider-example-item h3 {
+  margin-bottom: 15px;
+}
+
+.slider-example-img {
+  width: min(950px, calc(100vw - 48px));
+  height: auto;
+  object-fit: contain;
+  border: 2px solid #aaa;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  background-color: #fff;
+}
+
+/* ============ BLOCK TRANSITION / INTRO SCREENS ============ */
+
+.block-transition-container {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  gap: 24px;
+}
+
+.block-transition-container h2 {
+  font-size: 28px;
+  margin: 0 0 10px 0;
+  color: #2c3e50;
+}
+
+.block-section-count {
+  font-size: 28px;
+  font-weight: bold;
+  color: #2c3e50;
+  margin: 0;
+}
+
+.block-transition-body {
+  font-size: 20px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.block-transition-body p {
+  margin: 0;
+}
+
+.block-reminder-box {
+  background-color: #f0f4f8;
+  border: 2px solid #aac4de;
+  border-radius: 10px;
+  padding: 20px 28px;
+  max-width: 700px;
+  font-size: 18px;
+  line-height: 1.7;
+  text-align: left;
+}
+
+.block-reminder-box p {
+  margin: 6px 0;
+}
+
+.block-break-note {
+  font-size: 16px;
+  color: #666;
+  font-style: italic;
+  margin-top: 4px;
+}
+
+/* ============ SURVEY MULTI-CHOICE — DEMOGRAPHICS ============ */
+
+/* Show the submit button on survey pages (needed for demographics/manipulation checks) */
+.jspsych-survey-multi-choice .jspsych-btn,
+.jspsych-survey-likert .jspsych-btn {
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: static !important;
+  left: auto !important;
+  top: auto !important;
+  width: auto !important;
+  height: auto !important;
+  overflow: visible !important;
+  margin: 20px auto !important;
+  padding: 12px 30px !important;
+  font-size: 16px !important;
+  pointer-events: auto !important;
+}
