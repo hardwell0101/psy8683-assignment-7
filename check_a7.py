@@ -556,8 +556,12 @@ def check_instrumentation(run):
                 bad.append(f"{p['i']}(first frame {ts[0] - p['t14']:+.1f} ms from onset)")
             if p["completed"] == 1 and p["t15"] is not None and ts[-1] < p["t15"]:
                 bad.append(f"{p['i']}(log ends before submission)")
-            if p["completed"] == 1 and p["t15"] is not None and sum(1 for x in ts if x >= p["t15"]) != 1:
-                bad.append(f"{p['i']}(not exactly one callback at/after submission)")
+            # The log must end on the first callback after submission: every
+            # earlier callback is at or before it. A callback that ran just
+            # before the key press can share its time, because the browser
+            # clock counts in 0.1 ms steps, so ties count as "before".
+            if p["completed"] == 1 and p["t15"] is not None and len(ts) > 1 and ts[-2] > p["t15"]:
+                bad.append(f"{p['i']}(log continues past the first callback after submission)")
         add("I1", FAIL if bad else PASS,
             f"frames from the round's first screen to the first callback at/after post-emotion submission, "
             f"{sum(len(v) for v in run.frames_by_round.values())} callbacks; problems: {short(bad) or 'none'}")

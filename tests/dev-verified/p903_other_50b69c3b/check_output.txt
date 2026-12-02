@@ -1,0 +1,48 @@
+== p903_other_50b69c3b: 44 PASS, 1 FAIL, 2 PILOT, 0 UNDETERMINED
+D1   PASS         trials.csv has 60 rows; indices 1-60 unique: True
+D2   PASS         partner_id values in trials.csv: ['DJ']
+D3   PASS         planned_help: 18 help, 42 no help, 0 other
+D4   PASS         counts 18/42 (file part); one Fisher-Yates shuffle over all 60, no quotas or run limits, checked by reading createMainOutcomeSchedule (build)
+D5   PASS         regenerated seed 8683, participant 903: identical list
+D6   PASS         break_after=1 at rounds [15, 30, 45]
+Q1   PASS         60 completed rounds; order fixation < expectation < pre-emotion < outcome < typing < post-emotion broken in: none
+Q2   PASS         integer ranges expectancy 0-100, emotions -100..100; violations: none; prompt wording checked by pilot and build
+Q3   PASS         every submitted rating has onset <= response on one clock; problems: none; deliberate selection and held-Space controls checked by pilot
+Q4   PASS         announcement duration minus 1250 ms over 60 rounds: min -3.6, median +4.0, max +16.4 ms; rounds beyond one nominal frame: none
+Q5   PASS         presented != planned in: none; hint delay min 997.6, max 1009.4 ms over 34 rounds; hint problems: none; image and wording checked by pilot
+Q6   PASS         min gap 256.4 ms; exit after last entry 50.4-53.4 ms; problems: none; wrong-text, paste and held-key handling checked by pilot and build
+Q7   PASS         post-emotion onset after the preceding screen ended; violations: none
+Q8   PILOT        break markers are checked in D6/O7; self-paced break, new Space press and retained partner need a watched run
+Q9   PILOT        same images and partner-focused instructions, no second partner or extra questions: watched run
+O1   PASS         participant_number values: ['903']
+O2   PASS         1 distinct run_id value(s) across round and frame rows
+O3   PASS         seed values: ['8683']
+O4   PASS         60 round rows, unique 1-60: True; frame rows only for started rounds: True
+O5   PASS         partner_id is DJ; failing rounds: none
+O6   PASS         planned_help is 0/1 and equals trials.csv; failing rounds: none
+O7   PASS         break_after is 1 after rounds 15/30/45, else 0; failing rounds: none
+O8   PASS         presented_help blank until the outcome is shown, then equals planned_help; failing rounds: none
+O9   PASS         integer 0-100 when submitted, else blank; failing rounds: none
+O10  PASS         integer -100..100 when submitted, else blank; failing rounds: none
+O11  PASS         integer -100..100 when submitted, else blank; failing rounds: none
+O12  PASS         0-20, equals the number of submit times; 20 on completed no-help rounds, 0 on help rounds; failing rounds: none
+O13  PASS         1 exactly when the post-emotion rating was submitted; failing rounds: none
+O14  PASS         finite, nonnegative on every round; failing rounds: none
+O15  PASS         equals the post-emotion response time on completed rounds, blank otherwise; failing rounds: none
+O16  PASS         JSON array of 3 onset times or nulls; failing rounds: none
+O17  PASS         JSON array of 3 response times or nulls; failing rounds: none
+O18  PASS         each RT equals response minus onset within 0.001 ms, null if unsubmitted; failing rounds: none
+O19  PASS         blank or after the pre-emotion response; failing rounds: none
+O20  PASS         blank or after outcome onset; failing rounds: none
+O21  PASS         blank or after outcome onset (timing in Q5); failing rounds: none
+O22  PASS         blank on help rounds; on no-help rounds blank or after outcome continuation; failing rounds: none
+O23  PASS         present after a finished typing routine, at least 50 ms after entry 20; failing rounds: none
+O24  PASS         nonnegative and equal to the recount from frames.csv (I2); failing rounds: none
+O25  PASS         1000/60 ms on every round; failing rounds: none
+O26  PASS         frame_index runs 0,1,2,... per round; broken in rounds: none
+O27  PASS         frame_time_ms strictly increasing per round; broken in: none
+O28  PASS         JSON array, length typing_entries, inside the typing window, gaps >= 250 ms; failing rounds: none
+I1   PASS         frames from the round's first screen to the first callback at/after post-emotion submission, 51099 callbacks; problems: none
+I2   PASS         intervals > 1.5 x 16.667 ms: rounds.csv total 0, frame log recount 0; per-round mismatches: none
+I3   PASS         onsets are requestAnimationFrame callback times and responses are keydown-processing times on performance.now() (build, see a7_report.md); file part: responses fall inside the same-clock frame log; violations: none
+I4   FAIL         run 'other': median frame interval 8.30 ms (does not match the 60 Hz nominal 16.67); announcement 1246.4/1254.0/1266.4 ms (min/median/max, target 1250), 0 beyond one frame; hint 997.6/1000.7/1009.4 ms (min/median/max, target 1000), 0 beyond one frame; final typing delay 50.4/51.8/53.4 ms (min/median/max, target 50), 0 beyond one frame
