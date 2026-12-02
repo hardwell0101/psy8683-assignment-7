@@ -1,15 +1,25 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FYP full task, source-based review</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Helping task (Assignment 7 build)</title>
 <meta name="darkreader-lock">
 <link rel="stylesheet" href="vendor/jspsych.css"><link rel="stylesheet" href="task.css">
 </head><body>
 <main id="review-start" style="max-width:760px;margin:48px auto;padding:24px;font:18px/1.6 Arial,sans-serif">
-<h1>Full task review</h1>
-<p>This copy uses Dulhan’s original instructions and practice, adapted to one partner and 60 emotion trials.</p>
-<p>This is a local review. Outcomes are computer generated. No responses are uploaded and no course credit is issued, including when the draft debrief mentions credit.</p>
-<p>Allow time for the full task. Use a computer and follow the original Spacebar controls.</p>
-<button id="start-review" class="jspsych-btn">Start full task</button>
-<button id="review-debrief" class="jspsych-btn">Review debrief only</button>
+<h1>Helping task: Assignment 7 run</h1>
+<p>This local copy saves only task responses and timing to this computer, through <code>serve.py</code>. Nothing is uploaded and no course credit is issued.</p>
+<form id="run-form">
+  <p><label>Participant number <input id="participant" type="number" min="1" max="999" step="1" required style="width:6em"></label></p>
+  <p><label>Seed <input id="seed" type="number" min="0" max="4294967295" step="1" value="8683" required style="width:9em"></label></p>
+  <p><label>Run label
+    <select id="label">
+      <option value="quiet">quiet (nothing else open)</option>
+      <option value="video">video (muted video playing)</option>
+      <option value="naive">naive (tester who has not read the spec)</option>
+      <option value="other">other</option>
+    </select></label></p>
+  <p>The experimenter fills this in. Then use a computer keyboard and follow the Spacebar instructions.</p>
+  <button type="submit" class="jspsych-btn">Start task</button>
+</form>
+<p id="start-error" style="color:#b00"></p>
 </main>
 <script src="vendor/jspsych.js"></script>
 <script src="vendor/plugin-html-keyboard-response.js"></script>
@@ -17,6 +27,6 @@
 <script src="vendor/plugin-preload.js"></script>
 <script src="vendor/plugin-fullscreen.js"></script>
 <script src="vendor/plugin-survey-multi-choice.js"></script>
-<script src="experiment_fyp.js"></script>
+<script src="a7_prng.js"></script>
 <script src="runner.js"></script>
 </body></html>

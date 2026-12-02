@@ -4,7 +4,11 @@ const sona_id = urlParams.get('sona_id');
 
 // Review-only: no SONA requests and no hosted collection.
 const jsPsych = initJsPsych({
+  // Assignment 7 recorder hooks (a7_recorder.js). No effect without window.A7.
+  on_trial_start: (trial) => { if (window.A7) A7.onTrialStart(trial); },
+  on_trial_finish: (data) => { if (window.A7) A7.onTrialFinish(data); },
   on_finish: () => {
+    if (window.A7) { A7.finish(); return; }
     document.body.innerHTML = '<main style="max-width:760px;margin:3rem auto;font:18px Arial"><h1>Review completed</h1><p>This local review has not issued course credit or submitted study data.</p><button id="download-review">Download test responses</button></main>';
     document.getElementById('download-review').onclick = () => jsPsych.data.get().localSave('json', 'fyp-source-review.json');
   }
@@ -65,7 +69,9 @@ function createMainOutcomeSchedule(random = Math.random) {
   }
   return schedule;
 }
-const main_outcome_schedule = createMainOutcomeSchedule();
+// Assignment 7 (spec D5): draw from the seeded stream for this participant
+// number and seed, so the same inputs reproduce the same list.
+const main_outcome_schedule = createMainOutcomeSchedule(window.A7 ? A7.random : Math.random);
 
 // Helper variables for demographics
 let lastGenderSelfDescribe = '';
@@ -189,7 +195,10 @@ function outcome_screen(benefactor, outcome01, is_practice = false) {
     on_load: function () {
       setTimeout(() => {
         const msg = document.getElementById('continue-message');
-        if (msg) msg.style.visibility = 'visible';
+        if (msg) {
+          msg.style.visibility = 'visible';
+          if (window.A7 && !is_practice) A7.hintShown();
+        }
       }, 1000);
     },
     on_finish: function (data) {
@@ -232,6 +241,7 @@ function typing_task(is_practice = false) {
       const handleKey = (e) => {
         if (e.key === ' ' && input.value === '1' && canSubmit) {
           e.preventDefault();
+          if (window.A7 && !is_practice) A7.typingSubmit(performance.now());
           canSubmit = false;
           count++;
           const percent = (count / target) * 100;
@@ -936,11 +946,16 @@ block_rating_types.forEach((rating_type, idx) => {
 });
 
 // Post-task: remaining emotion-basis question + original demographics + new debriefing
-timeline.push(demographics_intro);
-timeline.push(manipulation_check_text);
-timeline.push(demographics_age);
-timeline.push(demographics_gender);
-timeline.push(demographics_race);
-timeline.push(debriefing_screen);
+// Assignment 7 runs stop after round 60: closing questions are outside the
+// specification (M3), and skipping them keeps testers' personal answers out
+// of the course repository.
+if (!window.A7) {
+  timeline.push(demographics_intro);
+  timeline.push(manipulation_check_text);
+  timeline.push(demographics_age);
+  timeline.push(demographics_gender);
+  timeline.push(demographics_race);
+  timeline.push(debriefing_screen);
+}
 
 // Local runner calls jsPsych.run(timeline). Hosted startup and saving must be verified before deployment.
