@@ -6,9 +6,9 @@
 // the round's onset, O14) through the first callback at or after the accepted
 // post-emotion Space press. Practice, instructions and breaks are not logged.
 //
-// Every recorded time is the timestamp argument of a requestAnimationFrame
-// callback: the browser's time for the frame it is about to draw, on the
-// performance.now() clock. It is not a measured display change (spec I3).
+// Every recorded time is performance.now() read at the start of a
+// requestAnimationFrame callback: when the browser runs the code for the
+// frame it is about to draw. It is not a measured display change (spec I3).
 (function () {
   const NOMINAL_FRAME_MS = 1000 / 60;
   const LATE_FACTOR = 1.5;
@@ -30,23 +30,37 @@
     return n;
   }
 
-  function tick(ts) {
-    if (F.startPending !== null) {
-      F.active = F.startPending;
-      F.startPending = null;
-      F.rounds.set(F.active, []);
-    }
+  function log(i, t) {
+    const list = F.rounds.get(i);
+    list.push(t);
+    F.undrained.push([i, list.length - 1, t]);
+    return list;
+  }
+
+  function tick() {
+    // Callback time on the performance.now() clock. The rAF timestamp
+    // argument is the frame's start time, which can precede a key press
+    // handled earlier in the same frame; the time the callback runs cannot.
+    const t = performance.now();
+    // Finish the previous round first: this callback is its first callback
+    // at or after the post-emotion submission, even when the next round's
+    // first screen is already on the page.
     if (F.active !== null) {
-      const list = F.rounds.get(F.active);
-      list.push(ts);
-      F.undrained.push([F.active, list.length - 1, ts]);
+      const list = log(F.active, t);
       const end = F.endPending;
-      if (end && end.round === F.active && ts >= end.after) {
+      if (end && end.round === F.active && t >= end.after) {
         F.active = null;
         F.endPending = null;
         end.cb(lateCount(list));
       }
     }
+    if (F.startPending !== null) {
+      F.active = F.startPending;
+      F.startPending = null;
+      F.rounds.set(F.active, []);
+      log(F.active, t);
+    }
+    const ts = t;
     const waiting = F.waiters;
     F.waiters = [];
     for (const cb of waiting) cb(ts);
@@ -58,8 +72,9 @@
     NOMINAL_FRAME_MS,
     // Run cb(timestamp) on the next callback (same timestamp the log uses).
     nextFrame(cb) { F.waiters.push(cb); },
-    // Start logging round i on the next callback.
-    startRound(i) { F.active = null; F.endPending = null; F.startPending = i; },
+    // Start logging round i on the next callback. A round still waiting for
+    // its closing callback keeps its pending end and closes on that callback.
+    startRound(i) { F.startPending = i; },
     // Keep logging until the first callback at or after `after` (the accepted
     // post-emotion Space time), then stop and report the late-interval count.
     endRoundAfterNextFrame(i, cb, after) {
