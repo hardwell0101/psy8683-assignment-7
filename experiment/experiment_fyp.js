@@ -80,13 +80,29 @@ let lastRaceOtherText = '';
 // ============ CORE TRIAL FUNCTIONS ============
 
 // Fixation screen
+// Assignment 7 fix (Q4): a 1250 ms timer started before the screen is drawn
+// sometimes ends just after a frame edge, so the next screen waits one more
+// frame (76 instead of 75 at 60 Hz). With the frame logger loaded, the 1250 ms
+// is counted from the screen's onset frame and the timer ends half a frame
+// early, so the next screen is drawn on the frame at 1250 ms. Without the
+// logger the original 1250 ms timer is kept.
 function fixation_screen() {
+  const stimulus = '<div class="next-trial-message">Next trial starting...</div>';
   return {
     type: jsPsychHtmlKeyboardResponse,
-    stimulus: '<div class="next-trial-message">Next trial starting...</div>',
+    stimulus: stimulus,
     choices: "NO_KEYS",
-    trial_duration: 1250,
-    data: { event_type: 'fixation' }
+    trial_duration: () => (window.A7Frames ? null : 1250),
+    data: { event_type: 'fixation' },
+    on_load: function () {
+      if (!window.A7Frames) return;
+      window.A7Frames.nextFrame(t0 => window.A7Frames.nextFrame(t1 => {
+        const wait = t0 + 1250 - (t1 - t0) / 2 - performance.now();
+        jsPsych.pluginAPI.setTimeout(
+          () => jsPsych.finishTrial({ rt: null, stimulus: stimulus, response: null }),
+          Math.max(0, wait));
+      }));
+    }
   };
 }
 
