@@ -22,6 +22,7 @@ document.getElementById('run-form').addEventListener('submit', async (e) => {
   const err = document.getElementById('start-error');
   if (!Number.isInteger(participant) || participant < 1 || participant > 999) { err.textContent = 'Participant number must be a whole number from 1 to 999.'; return; }
   if (!Number.isInteger(seed) || seed < 0 || seed > 4294967295) { err.textContent = 'Seed must be a whole number from 0 to 4294967295.'; return; }
+  if (!label) { err.textContent = 'Choose a run label.'; return; }
   window.A7_CONFIG = { participant, seed, label };
   try {
     for (const src of A7_SCRIPTS) {

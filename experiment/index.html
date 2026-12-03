@@ -10,7 +10,8 @@
   <p><label>Participant number <input id="participant" type="number" min="1" max="999" step="1" required style="width:6em"></label></p>
   <p><label>Seed <input id="seed" type="number" min="0" max="4294967295" step="1" value="8683" required style="width:9em"></label></p>
   <p><label>Run label
-    <select id="label">
+    <select id="label" required>
+      <option value="" selected disabled>choose one</option>
       <option value="quiet">quiet (nothing else open)</option>
       <option value="video">video (muted video playing)</option>
       <option value="naive">naive (tester who has not read the spec)</option>
