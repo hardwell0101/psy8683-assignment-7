@@ -58,32 +58,42 @@ FAIL.
 | Achieved, min/median/max | 1249.8 / 1251.0 / 1268.5 ms | 1249.7 / 1251.1 / 1267.9 ms |
 
 Cause: the 1250 ms is a jsPsych software timer (`trial_duration: 1250`,
-`experiment_fyp.js` line 88), not a frame count. The browser can only
+`experiment_fyp.js`, before `8e21fc5`), not a frame count. The browser can only
 change the screen on a frame. When the timer ends right at a frame
 boundary, a small timer delay moves the change to the next frame, so the
 announcement shows for 76 frames instead of 75. The measured excess
 beyond one frame (0.1 to 1.8 ms) is the spread in when frame callbacks
 run.
 
-Review decision (Hakimi): ?
-Recommended: accept as a known deviation. The spec says frame equivalents
-"do not claim that browser timers achieve exact frames", the error is at
-most one frame on a fixation screen, and Q4 keeps the original task's
-timing. A fix would end the announcement on the 75th frame callback
-instead of a timer; it was not made, so all runs share one task build.
+Review decision (Hakimi): fix the build, but do not redo the runs.
+`8e21fc5` `fix:` counts the 1250 ms from the announcement's onset frame
+and ends the timer half a frame early, so the next screen is drawn on the
+frame at 1250 ms. Runs 1 and 2 (and the naive tester's copy) use the
+build before the fix, so their Q4 and I4 FAILs stand as recorded. The fix
+was checked on an autopilot test run only: run p904 on build `8e21fc5`
+in headless Chrome at 60 Hz (`tests/dev-verified/p904_other_50a269cb`,
+driven by `tests/drive_headless.mjs`) gave 45 PASS, 0 FAIL, 2 PILOT. All
+60 announcements lasted 75 frames: 1249.1 / 1250.2 / 1251.0 ms
+(min/median/max), none beyond one frame. Synthetic key events, so this
+is test evidence, not Run-mode data.
 
 ## 4. PILOT items
 
 - **Q8** (breaks after rounds 15, 30 and 45 are self-paced, end with a new
   Space press and keep the same partner): break markers PASS in D6 and O7
-  on both runs. Watched during Runs 1-2: ?
+  on both runs. Watched during Runs 1-2 (Hakimi): each break waited for
+  a new Space press, and the task went on with the same partner, D.J.
 - **Q9** (same images and partner-focused instructions; no second
   partner, investment choice, liking question or outcome count): watched
-  during Runs 1-2: ?
+  during Runs 1-2 (Hakimi): the screens looked right, with the same images,
+  only D.J., and no extra questions. Watched by the participant, not by a
+  second person.
 - **Q6 250 ms gate** (spec: verify in build and pilot, since slow entries
-  cannot prove it): build, `experiment_fyp.js` line 256 re-enables
+  cannot prove it): build, `experiment_fyp.js` line 272 re-enables
   submission 250 ms after each accepted entry. Files: smallest gap between
-  entries 305.8 ms (Run 1) and 290.8 ms (Run 2). Fast-entry pilot: ?
+  entries 305.8 ms (Run 1) and 290.8 ms (Run 2). Fast-entry pilot: not
+  done; no run typed faster than the gate, so the gate is shown only by
+  the build.
 
 ## 5. Build checks named by the checker
 
@@ -109,11 +119,13 @@ instead of a timer; it was not made, so all runs share one task build.
 | `10c742f` `fix:` | A round still in progress had a blank late-interval count | O24, I2 (autopilot run p903) |
 | `f6f3756` `fix:` (checker) | I1 counted a frame callback in the same 0.1 ms tick as the key press as "after" it | False I1 FAIL on p903 rounds 42 and 49 |
 | `fb2325b` `fix:` | The start form preselected the "quiet" label | Reviewing Run 2 (no checker property covers labels) |
+| `8e21fc5` `fix:` | About 1 in 10 announcements lasted 76 frames instead of 75 | Q4, I4 on Runs 1 and 2 |
 
 Autopilot runs drive the task with synthetic key events and are kept only
 as development evidence (`tests/superseded-dev/`, `tests/dev-verified/`).
-No fix changed the task after the Run-mode runs except `fb2325b`, which
-only changes the start form.
+Two fixes came after the Run-mode runs: `fb2325b` changes only the start
+form, and `8e21fc5` changes when the announcement ends. Neither was
+followed by new Run-mode runs.
 
 ## 7. Fault files
 
@@ -197,3 +209,5 @@ label `naive`, from a copy of build `8da1729` on his own computer. ?
   cannot show it.
 - Q8, Q9 and the fast-entry side of the typing gate rest on watching runs,
   not on files.
+- The announcement fix (`8e21fc5`) is tested only on a synthetic test run,
+  not on a Run-mode run.

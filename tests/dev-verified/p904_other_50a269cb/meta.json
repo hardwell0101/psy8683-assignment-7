@@ -1,0 +1,17 @@
+{
+  "participant_number": 904,
+  "seed": 8683,
+  "run_label": "other",
+  "run_id": "50a269cb-246f-4763-8806-c666d75a7f50",
+  "generator_version": "mulberry32-fy-v1",
+  "started_at": "2026-12-03T04:01:16.728Z",
+  "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "screen": {
+    "width": 800,
+    "height": 600
+  },
+  "device_pixel_ratio": 1,
+  "nominal_frame_ms": 16.666666666666668,
+  "frame_logger": true,
+  "build_commit": "8e21fc5"
+}

@@ -87,13 +87,20 @@ drafted with AI help.
 - `a7_report.md`: matrix, the Q4/I4 review, fixes, faults, timing audit,
   three bins, predictions against results.
 
+- Reviewed Q4/I4 and decided to fix the build without redoing the runs.
+  `8e21fc5` `fix:` the announcement now ends on the frame at 1250 ms.
+  Checked on autopilot run p904 in headless Chrome at 60 Hz
+  (`tests/dev-verified/p904_other_50a269cb`): 45 PASS, 0 FAIL; all 60
+  announcements 75 frames (1249.1-1251.0 ms).
+- Recorded what I saw in my runs: breaks waited for Space with the same
+  partner (Q8); images and instructions looked right (Q9).
+- Slides: five, one per required topic.
+
 ## Still to do
 
 - Naive tester run (participant 3) from Dohan; add it to the matrix and
   report.
-- Q4/I4 review decision, and what I saw of breaks (Q8), materials (Q9)
-  and fast typing entries during my runs.
-- Slides, AI-use note, then GitHub, `a7-submitted` tag, ZIP and Canvas.
+- AI-use note, then GitHub, `a7-submitted` tag, ZIP and Canvas.
 
 ## AI-use note
 
