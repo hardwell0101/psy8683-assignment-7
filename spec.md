@@ -73,7 +73,7 @@ For every O property, **C** checks presence, type, range and relationships; **B*
 | O15 | trial_offset_ms | Round: post-emotion response time, blank until complete. |
 | O16 | rating_onsets_ms | Every round: array of software screen-onset times. |
 | O17 | rating_responses_ms | Every round: array of accepted Space-processing times. |
-| O18 | rating_rts_ms | Every round: array O17 minus O16, null if unsubmitted. Arithmetic tolerance 0.001 ms. |
+| O18 | rating_rts_ms | Every round: array O17 minus O16, null if unsubmitted. All times are stored as recorded, never rounded; the 0.001 ms tolerance only allows for floating-point arithmetic when the difference is recomputed. |
 | O19 | outcome_onset_ms | Round: outcome screen's software onset, otherwise blank. |
 | O20 | outcome_response_ms | Round: accepted continuation time, otherwise blank. |
 | O21 | hint_onset_ms | Round: hint's software onset; blank if never shown. |
@@ -113,3 +113,5 @@ November 13, draft: documented the agreed task and proposed recording fields; sh
 
 
 December 2, Q5 (spec-change): the hint delay is now defined as 1000 ms of elapsed clock time from the outcome screen's onset (O19); "60 frames" is only its 60 Hz equivalent. Why: "after 1000 ms (60 frames)" allowed both a clock timer and a frame counter, and they differ whenever a frame is late or the display is not 60 Hz. Found by: Noah Schwartz's peer review (entry on Q5). The build already uses a clock timer (setTimeout from the outcome screen), so nothing in the build changes. Data affected: none; no Run-mode data had been collected.
+
+December 2, O18 (spec-change): stored times are never rounded; the 0.001 ms tolerance applies only to floating-point arithmetic when RT is recomputed from the stored onset and response. Why: "Arithmetic tolerance 0.001 ms" did not say whether a build may round stored times to 0.001 ms, which would hide differences of that size. Found by: Noah Schwartz's peer review (entry on O18). The build stores performance.now() values as recorded. Data affected: none; no Run-mode data had been collected.
