@@ -70,12 +70,30 @@ drafted with AI help.
 - Decided to keep the 60 Hz audit setting: the built-in screen will be set
   to 60 Hz for the Run-mode runs.
 
+## 2026-12-02 (evening): Run-mode runs
+
+- `8da1729` `predictions-a7:` my predictions, before any Run-mode run.
+- Made a copy of build `8da1729` (task and `serve.py` only, no spec) for
+  the naive tester, Dohan, and emailed it to him.
+- Run 1 (participant 1, quiet): Chrome guest window, built-in screen at
+  60 Hz. `8466d03` `first-run:` its files and the checker's first output:
+  43 PASS, 2 FAIL (Q4, I4), 2 PILOT, 0 late frame intervals.
+- Run 2 (participant 2, muted YouTube video in Safari on the external
+  monitor): 43 PASS, the same 2 FAIL, 2 PILOT, 0 late intervals. I left
+  the run label at "quiet" by mistake; `run_note.md` records it (`e948d4f`).
+- `fb2325b` `fix:` the start form no longer preselects a run label.
+- `bed9dc1` fault files from Run 1 (46, all caught) and the verification
+  matrix.
+- `a7_report.md`: matrix, the Q4/I4 review, fixes, faults, timing audit,
+  three bins, predictions against results.
+
 ## Still to do
 
-- Predictions (`predictions-a7:`) before the first Run-mode run.
-- Runs: two participant numbers (quiet and muted video, at 60 Hz) and one
-  naive tester.
-- `first-run:` checker output on those runs, then fixes, faults, report.
+- Naive tester run (participant 3) from Dohan; add it to the matrix and
+  report.
+- Q4/I4 review decision, and what I saw of breaks (Q8), materials (Q9)
+  and fast typing entries during my runs.
+- Slides, AI-use note, then GitHub, `a7-submitted` tag, ZIP and Canvas.
 
 ## AI-use note
 
