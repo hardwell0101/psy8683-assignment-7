@@ -162,6 +162,16 @@ then.
   on the screen) and the true moment a key went down (a timed response
   box or key sensor).
 
+The task shows images (the partner, the HELP and NO HELP outcome images)
+and no sound or video. Image onsets are in the bounded bin: the images
+are preloaded, so they draw with their screen, and the logged onset is
+the frame callback after that screen was drawn, not the moment the image
+was lit on the display.
+
+Before running real participants I would check: the screen rate on the
+lab computer (the checker's I4), a light-sensor test of one outcome image
+against its logged onset, and one watched run for Q8 and Q9.
+
 ## 9. Predictions and results
 
 | # | Predicted | Result |
