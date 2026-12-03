@@ -57,9 +57,21 @@ What was done and when, in order. Commit hashes refer to this repository.
   press's 0.1 ms clock tick as "after" it (rounds 42, 49). After the fix:
   44 PASS, 1 FAIL (I4: the display ran at 120 Hz), 2 PILOT.
 
+## 2026-12-02: responses to the peer review
+
+I decided how to answer each of Noah's five entries; the wording was
+drafted with AI help.
+- `4f44f1e` `spec-change:` Q5 hint delay is clock time from the outcome
+  onset; 60 frames is only the 60 Hz equivalent.
+- `a0dd560` `spec-change:` O18 stored times are never rounded.
+- `24275d9` `spec-change:` I3 names what each timestamp marks.
+- `e93851f` `spec-change:` D4 and Q3 kept as written; the revision log says
+  why.
+- Decided to keep the 60 Hz audit setting: the built-in screen will be set
+  to 60 Hz for the Run-mode runs.
+
 ## Still to do
 
-- Responses to Noah's review (`spec-change:` commits).
 - Predictions (`predictions-a7:`) before the first Run-mode run.
 - Runs: two participant numbers (quiet and muted video, at 60 Hz) and one
   naive tester.
