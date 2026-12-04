@@ -99,10 +99,7 @@ drafted with AI help.
 ## 2026-12-04: before submission
 
 - Dohan's naive run had not arrived by the deadline; the report says so.
-
-## Still to do
-
-- AI-use note, then GitHub, `a7-submitted` tag, ZIP and Canvas.
+- Pushed to GitHub, tagged `a7-submitted`, and made the ZIP for Canvas.
 
 ## AI-use note
 
