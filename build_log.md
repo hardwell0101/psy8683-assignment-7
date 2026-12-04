@@ -103,14 +103,8 @@ drafted with AI help.
 
 ## AI-use note
 
-I designed the task (from my first-year project), wrote the specification,
-and decided how to answer Noah's review. I wrote my predictions before any
-run, did both Run-mode runs at 60 Hz, and watched them for the breaks and
-screens (Q8, Q9). I decided what to do about the two FAILs on my runs (Q4,
-I4): fix the build but keep the runs as recorded.
+I designed the task, wrote the specification, answered Noah's review, wrote
+my predictions, did both runs and decided how to handle the FAILs.
 
-I used Claude (Anthropic, in Claude Code) as a coding and writing
-assistant. At my request it wrote most of the new code (seeded schedule,
-recorder, frame logger, save server, checker and fault generator), ran the
-checker and test runs, and drafted the report, this log, the spec-change
-wording and the slides. Commits made with it say "Co-Authored-By: Claude".
+I used Claude for coding and writing: it wrote most of the new code and the
+checker, and drafted the report, this log and the slides.
