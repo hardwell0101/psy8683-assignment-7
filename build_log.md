@@ -96,10 +96,12 @@ drafted with AI help.
   partner (Q8); images and instructions looked right (Q9).
 - Slides: five, one per required topic.
 
+## 2026-12-04: before submission
+
+- Dohan's naive run had not arrived by the deadline; the report says so.
+
 ## Still to do
 
-- Naive tester run (participant 3) from Dohan; add it to the matrix and
-  report.
 - AI-use note, then GitHub, `a7-submitted` tag, ZIP and Canvas.
 
 ## AI-use note

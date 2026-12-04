@@ -16,7 +16,7 @@ logs show a mean interval of 16.667 ms).
 |---|---|---|---|---|---|
 | `data/p01_quiet_b30bcfc9` | 1 | quiet: nothing else open | `8da1729` | 60/60 | 43 PASS, 2 FAIL, 2 PILOT |
 | `data/p02_quiet_51320e0b` | 2 | muted video: YouTube in Safari on the external 120 Hz monitor | `8466d03` | 60/60 | 43 PASS, 2 FAIL, 2 PILOT |
-| naive tester | 3 | not yet received | | | |
+| naive tester | 3 | not received by the deadline | | | |
 
 Run 2 is the muted-video run. The run label was left at the form's
 default, "quiet", by mistake; `run_note.md` in its folder says so and the
@@ -192,18 +192,20 @@ against its logged onset, and one watched run for Q8 and Q9.
 | 2 | Almost all PASS; Q8, Q9 PILOT; least sure about I4 | Mostly right: I4 did FAIL, but from the announcement, not the screen rate; Q4 FAIL was not predicted |
 | 3 | Late frames: quiet 0-2, video 5-20 | Quiet right (0); video wrong (0). The video added only a few intervals over 20 ms |
 | 4 | Announcement 1250-1267, hint 1000-1017, typing 50-53 ms; none early | Close. Announcement reached 1268.5 (just over one frame). Typing 50.9-53.2. "None early" was wrong by under 1 ms: some announcements and hints were 0.2-0.5 ms early |
-| 5 | Naive tester stuck on slider, typing pause, breaks | Not yet run |
+| 5 | Naive tester stuck on slider, typing pause, breaks | Not tested: no naive run by the deadline |
 | 6 | Real hands, held keys, slower responses, late frames under video | Responses were slower (median rating time about 1 s) and the hint was rarely needed. No held-key problems showed in the files, and no late frames. New: the one-frame announcement overshoot, and an experimenter error (wrong run label) that no check could see |
 | 7 | Three bins as written | Matches section 8 |
 
 ## 10. Naive tester
 
 Dohan (who has not read `spec.md`) will run the task as participant 3,
-label `naive`, from a copy of build `8da1729` on his own computer. ?
+label `naive`, from a copy of build `8da1729` on his own computer
+(emailed Dec 2). His run had not arrived by the deadline (Dec 4, 12:00 pm),
+so this submission has no naive run. Part B's naive check is missing.
 
 ## 11. Limits
 
-- Two of my own runs and one naive run, all in Chrome on Macs. Other
+- Two of my own runs and no naive run, all in Chrome on one Mac. Other
   browsers and screens are not covered.
 - Run 2's video condition is recorded only in the run note; the files
   cannot show it.
