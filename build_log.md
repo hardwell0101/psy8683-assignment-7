@@ -74,7 +74,7 @@ drafted with AI help.
 
 - `8da1729` `predictions-a7:` my predictions, before any Run-mode run.
 - Made a copy of build `8da1729` (task and `serve.py` only, no spec) for
-  the naive tester, Dohan, and emailed it to him.
+  the naive tester, Dulhan, and emailed it to him.
 - Run 1 (participant 1, quiet): Chrome guest window, built-in screen at
   60 Hz. `8466d03` `first-run:` its files and the checker's first output:
   43 PASS, 2 FAIL (Q4, I4), 2 PILOT, 0 late frame intervals.
@@ -98,8 +98,15 @@ drafted with AI help.
 
 ## 2026-12-04: before submission
 
-- Dohan's naive run had not arrived by the deadline; the report says so.
+- Dulhan's naive run had not arrived by the deadline; the report says so.
 - Pushed to GitHub, tagged `a7-submitted`, and made the ZIP for Canvas.
+
+## 2026-12-04 (after submission)
+
+- Dulhan's naive run arrived by email at 12:11 pm, after the deadline and
+  the `a7-submitted` tag. Added it unchanged as `data/p03_naive_0ab4aa8c`
+  with its checker output and a run note, rebuilt the matrix, and updated
+  report section 10. The tag was not moved.
 
 ## AI-use note
 

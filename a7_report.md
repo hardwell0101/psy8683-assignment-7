@@ -7,7 +7,7 @@ first Run-mode run).
 
 ## 1. Runs
 
-All runs were served by `serve.py` on this MacBook (Apple M5 Pro) and done
+Runs 1 and 2 were served by `serve.py` on this MacBook (Apple M5 Pro) and done
 in a Chrome 158 guest window, full screen on the built-in screen set to
 60 Hz (confirmed: macOS reported 60 fps for the built-in screen; the frame
 logs show a mean interval of 16.667 ms).
@@ -16,7 +16,7 @@ logs show a mean interval of 16.667 ms).
 |---|---|---|---|---|---|
 | `data/p01_quiet_b30bcfc9` | 1 | quiet: nothing else open | `8da1729` | 60/60 | 43 PASS, 2 FAIL, 2 PILOT |
 | `data/p02_quiet_51320e0b` | 2 | muted video: YouTube in Safari on the external 120 Hz monitor | `8466d03` | 60/60 | 43 PASS, 2 FAIL, 2 PILOT |
-| naive tester | 3 | not received by the deadline | | | |
+| `data/p03_naive_0ab4aa8c` | 3 | naive: Dulhan, his Windows computer (received after the deadline) | copy of `8da1729` | 60/60 | 39 PASS, 6 FAIL, 2 PILOT |
 
 Run 2 is the muted-video run. The run label was left at the form's
 default, "quiet", by mistake; `run_note.md` in its folder says so and the
@@ -32,17 +32,17 @@ Each folder holds the checker's first output on that run
 Full matrix with evidence: `verification_matrix.csv`
 (`python3 check_a7.py data/*/ --matrix verification_matrix.csv`).
 
-| Properties | Run 1 (quiet) | Run 2 (video) |
-|---|---|---|
-| D1-D6 (design, seeded list) | PASS | PASS |
-| Q1-Q3, Q5-Q7 (order, ranges, ratings, outcome, typing, post-emotion) | PASS | PASS |
-| Q4 (1250 ms announcement) | FAIL | FAIL |
-| Q8, Q9 (breaks; retained materials) | PILOT | PILOT |
-| O1-O28 (output columns and frame log format) | PASS | PASS |
-| I1-I3 (frame log coverage, late intervals, one clock) | PASS | PASS |
-| I4 (achieved timing at 60 Hz) | FAIL | FAIL |
+| Properties | Run 1 (quiet) | Run 2 (video) | Run 3 (naive, late) |
+|---|---|---|---|
+| D1-D6 (design, seeded list) | PASS | PASS | PASS |
+| Q1-Q3, Q5-Q7 (order, ranges, ratings, outcome, typing, post-emotion) | PASS | PASS | PASS, except Q5 FAIL |
+| Q4 (1250 ms announcement) | FAIL | FAIL | FAIL |
+| Q8, Q9 (breaks; retained materials) | PILOT | PILOT | PILOT |
+| O1-O28 (output columns and frame log format) | PASS | PASS | PASS, except O24, O26 FAIL |
+| I1-I3 (frame log coverage, late intervals, one clock) | PASS | PASS | PASS, except I2 FAIL |
+| I4 (achieved timing at 60 Hz) | FAIL | FAIL | FAIL |
 
-UNDETERMINED: none on either run.
+UNDETERMINED: none on any run. Run 3 is described in section 10.
 
 ## 3. The two FAILs: review
 
@@ -192,20 +192,41 @@ against its logged onset, and one watched run for Q8 and Q9.
 | 2 | Almost all PASS; Q8, Q9 PILOT; least sure about I4 | Mostly right: I4 did FAIL, but from the announcement, not the screen rate; Q4 FAIL was not predicted |
 | 3 | Late frames: quiet 0-2, video 5-20 | Quiet right (0); video wrong (0). The video added only a few intervals over 20 ms |
 | 4 | Announcement 1250-1267, hint 1000-1017, typing 50-53 ms; none early | Close. Announcement reached 1268.5 (just over one frame). Typing 50.9-53.2. "None early" was wrong by under 1 ms: some announcements and hints were 0.2-0.5 ms early |
-| 5 | Naive tester stuck on slider, typing pause, breaks | Not tested: no naive run by the deadline |
+| 5 | Naive tester stuck on slider, typing pause, breaks | Partly right (late run): every feeling rating was left at 0; he finished all 60 rounds |
 | 6 | Real hands, held keys, slower responses, late frames under video | Responses were slower (median rating time about 1 s) and the hint was rarely needed. No held-key problems showed in the files, and no late frames. New: the one-frame announcement overshoot, and an experimenter error (wrong run label) that no check could see |
 | 7 | Three bins as written | Matches section 8 |
 
 ## 10. Naive tester
 
-Dohan (who has not read `spec.md`) will run the task as participant 3,
-label `naive`, from a copy of build `8da1729` on his own computer
-(emailed Dec 2). His run had not arrived by the deadline (Dec 4, 12:00 pm),
-so this submission has no naive run. Part B's naive check is missing.
+Dulhan (who has not read `spec.md`) ran the task as participant 3, label
+`naive`, from a copy of build `8da1729` on his own Windows computer. He
+emailed it at 12:11 pm on Dec 4, 11 minutes after the deadline, so it is
+not in the `a7-submitted` version; it was added in a later commit, with
+the data unchanged (`data/p03_naive_0ab4aa8c/run_note.md`).
+
+Checker: 39 PASS, 6 FAIL, 2 PILOT, 0 UNDETERMINED
+(`data/p03_naive_0ab4aa8c/check_output.txt`).
+
+- **Lost frame log (O24, O26, I2 FAIL).** His last screen said two save
+  requests failed. Round 27's frame log is missing 119 frames (about 2 s),
+  so its late-interval count (O24) no longer matches the log. The checker
+  caught it; all 60 round records are complete.
+- **Late frames (Q4, Q5, I4 FAIL).** 1,486 late frame intervals (over
+  25 ms), against 0 in Runs 1 and 2. The browser reported itself as an
+  Electron app ("T3CodeBeta", Chrome 152) on Windows, not Chrome.
+  Announcements reached 1385.5 ms (24 beyond one frame) and four hints
+  came 16.7 to 31.0 ms late. This is the machine check listed in section 8.
+- **Feeling ratings all 0.** All 120 feeling ratings are 0, the slider's
+  start value; expectancy ratings varied (20 to 50). The build accepts a
+  rating once the slider gets a `pointerdown`, so clicking the handle where
+  it starts submits 0 without choosing a value. This matches prediction 5
+  (trouble with the slider). Q3's deliberate-selection control is a pilot
+  item, and this run shows that a click on the handle passes it.
 
 ## 11. Limits
 
-- Two of my own runs and no naive run, all in Chrome on one Mac. Other
+- Two of my own runs in Chrome on one Mac, and one late naive run in an
+  Electron browser on Windows. Other
   browsers and screens are not covered.
 - Run 2's video condition is recorded only in the run note; the files
   cannot show it.
